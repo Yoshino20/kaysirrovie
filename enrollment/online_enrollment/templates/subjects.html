@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% for x in subjects_info %}
+        <div>
+            <h3>Subjects</h3>
+            <div>professor : {{ x.professor }}</div>
+            <div>time : {{ x.time }}</div>
+            <div>day : {{ x.day }}</div>
+            <div>unit: {{ x.unit }}</div>
+            <div>subjcode : {{ x.subjcode }}</div>
+        </div>
+    {% endfor %}
+{% endblock %}

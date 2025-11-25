@@ -1,9 +1,9 @@
 from django.contrib import admin
-from .models import Student, Courses, Enrollment, Professor, Payment
+from .models import TestingDatabase, Account, FamilyBackground, Address, EducationalBackground, Subjects
 
-admin.site.register(Student)
-admin.site.register(Courses)
-admin.site.register(Enrollment)
-admin.site.register(Professor)
-admin.site.register(Payment)
-# Register your models here.
+admin.site.register(TestingDatabase)
+admin.site.register(Account)
+admin.site.register(FamilyBackground)
+admin.site.register(EducationalBackground)
+admin.site.register(Address)
+admin.site.register(Subjects)

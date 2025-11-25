@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% for x in family_info %}
+        <div>
+            <h3>Family Backgorund</h3>
+            <div>Mname : {{ x.mname }}</div>
+            <div>Occupation : {{ x.moccupation }}</div>
+            <div>Fname : {{ x.fname }}</div>
+            <div>Occupation : {{ x.foccupation }}</div>
+            <div>Status : {{ x.status }}</div>
+            <div>CP no. : {{ x.cpno }}</div>
+        </div>
+    {% endfor %}
+{% endblock %}

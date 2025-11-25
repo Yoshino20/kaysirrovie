@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% for x in address_info %}
+        <div>
+            <h3>Address</h3>
+            <div>municipality : {{ x.municipality }}</div>
+            <div>postalcode : {{ x.postalcode }}</div>
+            <div>baranggay : {{ x.baranggay }}</div>
+            <div>street: {{ x.street }}</div>
+            <div>province : {{ x.province }}</div>
+        </div>
+    {% endfor %}
+{% endblock %}

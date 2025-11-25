@@ -1,53 +1,58 @@
-from django.shortcuts import render, redirect
-from .models import Student,Courses
-from django.contrib.auth import authenticate, login
-from django.contrib.auth.forms import AuthenticationForm
-from django.contrib import messages
-from .forms import RegistrationForm, Student_List
+from django.shortcuts import render,redirect
+from .forms import AccountForm,FamilyBackgroundForm, EducationalBackgroundForm ,SubjectsForm, AddressForm
+
 # Create your views here.
-from django.http import HttpResponse
-
-def student_list(request):
-    students = Student.objects.all()
+def account_view(request):
     if request.method == 'POST':
-        form = student_list(request.POST)
+        form = AccountForm(request.POST)
         if form.is_valid():
             form.save()
-            return render(request, 'Student.html')
+            return redirect('success')
     else:
-        form = Student_List()    
-    return render(request, 'Student.html', {'form': form , 'students': students}, )
+        form = AccountForm()
 
-def register_user(request):
-    if request.method == "POST":
-        form = RegistrationForm(request.POST)
+    return render(request, 'account.html', {'form': form})
+
+def FamilyBackground_view(request):
+    if request.method == 'POST':
+        form = FamilyBackgroundForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request, "Registration successful." )
-            return redirect("login_user")
-        else:
-            messages.error(request, "Unsuccessful registration. Invalid information.")
+            return redirect('success')
     else:
-        form = RegistrationForm()
-    return render (request, "register.html", {"form":form})
+        form = FamilyBackgroundForm()
 
-def login_user(request):
-    if request.method == "POST":
-        form = AuthenticationForm(request, data=request.POST)
+    return render(request, 'family_background.html', {'form': form})
+
+def EducationalBackground_view(request):
+    if request.method == 'POST':
+        form = EducationalBackgroundForm(request.POST)
         if form.is_valid():
-            username = form.cleaned_data.get('username')
-            password = form.cleaned_data.get('password')
-            user = authenticate(username=username, password=password)
-            if user is not None:
-                login(request, user)
-                messages.info(request, f"You are now logged in as {username}.")
-                return redirect("student_list")
-            else:
-                messages.error(request,"Invalid username or password.")
-        else:
-            messages.error(request,"Invalid username or password.")
-    form = AuthenticationForm()
-    return render(request, "login.html", {"form":form})
+            form.save()
+            return redirect('success')
+    else:
+        form = EducationalBackgroundForm()
 
+    return render(request, 'educational_background.html', {'form': form})
+                
+def Subjects_view(request):
+    if request.method == 'POST':
+        form = SubjectsForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('success')
+    else:
+        form = EducationalBackgroundForm()
 
+    return render(request, 'educational_background.html', {'form': form})
 
+def Address_view(request):
+    if request.method == 'POST':
+        form = AddressForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('success')
+    else:
+        form = AddressForm()
+
+    return render(request, 'address.html', {'form': form})

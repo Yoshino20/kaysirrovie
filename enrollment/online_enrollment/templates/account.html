@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% for x in account_info %}
+        <div>
+            <h3>Account</h3>
+            <div>Name : {{ x.name }}</div>
+            <div>Email : {{ x.email }}</div>
+            <div>Password : {{ x.password }}</div>
+            <div>ID No : {{ x.id_no }}</div>
+            <div>Sex : {{ x.sex }}</div>
+        </div>
+    {% endfor %}
+{% endblock %}

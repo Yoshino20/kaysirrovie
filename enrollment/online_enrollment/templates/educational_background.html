@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% for x in educational_info %}
+        <div>
+            <h3>Educational Backgorund</h3>
+            <div>elementary : {{ x.elementary }}</div>
+            <div>highschool : {{ x.highschool }}</div>
+            <div>seniorhigh : {{ x.seniorhigh }}</div>
+            <div>tertiary : {{ x.tertiary }}</div>
+            <div>college : {{ x.college }}</div>
+        </div>
+    {% endfor %}
+{% endblock %}

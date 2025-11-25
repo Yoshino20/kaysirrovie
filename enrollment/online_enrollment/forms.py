@@ -1,23 +1,27 @@
-from django import forms
-from .models import Student,Courses
-from django.contrib.auth.models import User
-from django.contrib.auth.forms import UserCreationForm
+from django import forms 
+from .models import Account, FamilyBackground,EducationalBackground, Subjects, Address
 
-class Student_List(forms.ModelForm):
+class AccountForm(forms.ModelForm):
     class Meta:
-        model = Student
-        fields = ["student_id","full_name","contact_number","email","address"]
+        model = Account
+        fields = ['name', 'email', 'password', 'id_no', 'sex']
 
-class Courses_List(forms.ModelForm):
+class FamilyBackgroundForm(forms.ModelForm):
     class Meta:
-        model = Courses
-        fields = ["course_id","course_name","description","units","department"]
+        model = FamilyBackground
+        fields = ['mname' , 'moccupation', 'fname', 'foccupation', 'status', 'cpno']
 
-class RegistrationForm(UserCreationForm):
-    email = forms.EmailField(required=True, help_text='Required. Enter a valid email address.')
-
+class EducationalBackgroundForm(forms.ModelForm):
     class Meta:
-        model = User
-        fields = ("username", "email", "password1", "password2")
+        model = EducationalBackground
+        fields = ['elementary', 'highschool', 'seniorhigh', 'tertiary', 'college']
 
-    
+class SubjectsForm(forms.ModelForm):
+    class Meta:
+        model = Subjects
+        fields = ['professor' , 'time', 'day', 'unit', 'subjcode']
+
+class AddressForm(forms.ModelForm):
+    class Meta:
+        model = Address
+        fields = ['municipality' , 'postalcode', 'baranggay', 'street', 'province']
